@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 chmod 755 consumer/bin/*
 mkdir -p consumer/graphics 
 snap pack consumer /tmp
-sudo snap install --dangerous /tmp/gaming-graphics-tester_0.1_*.snap
+sudo snap install --dangerous /tmp/gaming-graphics-tester_*.snap
 
 # --dangerous installs don't auto-connect.
 sudo snap connect gaming-graphics-tester:gaming-graphics-core26 gaming-graphics-core26:gaming-graphics-core26
