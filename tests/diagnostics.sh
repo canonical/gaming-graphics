@@ -2,31 +2,53 @@
 # Print diagnostics useful for debugging a failed test run.
 # Usage: tests/diagnostics.sh [path/to/weston.log]
 
-section() { echo; echo "== $*"; }
+under_log_group=0
 
-section "snap list"
+# begin_section closes the previous group, but a call to
+# end_section is needed after the last begin_section.
+end_section() {
+  if [ "$under_log_group" = 1 ]; then
+    echo "::endgroup::"
+    under_log_group=0
+  fi
+}
+
+begin_section() {
+  end_section
+  if [ -n "${GITHUB_ACTIONS:-}" ]; then
+    echo "::group::$*"
+    under_log_group=1
+  else
+    echo; echo "== $*"
+  fi
+}
+
+
+begin_section "snap list"
 snap list
 
-section "snap connections"
+begin_section "snap connections"
 snap connections gaming-graphics-tester
 
-section "snap changes"
+begin_section "snap changes"
 snap changes
 
 if [ -n "${1:-}" ]; then
-  section "weston log"
+  begin_section "weston log"
   cat "$1"
 fi
 
-section "AppArmor/seccomp denials"
+begin_section "AppArmor/seccomp denials"
 sudo dmesg | grep -Ei 'apparmor="DENIED"|seccomp' | tail -n 200
 
-section "snapd journal"
+begin_section "snapd journal"
 sudo journalctl -u snapd --no-pager -n 200
 
-section "environment"
+begin_section "environment"
 echo "XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR"
 echo "WAYLAND_DISPLAY=$WAYLAND_DISPLAY"
 echo "DISPLAY=$DISPLAY"
+
+end_section
 
 exit 0
