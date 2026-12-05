@@ -2,12 +2,14 @@
 # Command chain: point the environment at the gaming-graphics-core26 content.
 set -e
 GFX="$SNAP/graphics"
+LIB32="$GFX/usr/lib/i386-linux-gnu"
 LIB="$GFX/usr/lib/$(uname -m)-linux-gnu"
 [ -d "$GFX/usr" ] || { echo "content not mounted at $GFX; plug connected?" >&2; exit 1; }
+[ -d "$LIB32" ] || LIB32=
 
 export PATH="$GFX/usr/bin:$PATH"
-export LD_LIBRARY_PATH="$LIB${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export LIBGL_DRIVERS_PATH="$LIB/dri" LIBVA_DRIVERS_PATH="$LIB/dri"
+export LD_LIBRARY_PATH="${LIB32:+$LIB32:}$LIB${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LIBGL_DRIVERS_PATH="${LIB32:+$LIB32/dri:}$LIB/dri" LIBVA_DRIVERS_PATH="${LIB32:+$LIB32/dri:}$LIB/dri"
 export __EGL_VENDOR_LIBRARY_DIRS="$GFX/usr/share/glvnd/egl_vendor.d"
 export __GLX_VENDOR_LIBRARY_NAME=mesa
 export DRIRC_CONFIGDIR="$GFX/usr/share/drirc.d"
