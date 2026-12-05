@@ -54,6 +54,75 @@ package-repositories:
     key-server: keyserver.ubuntu.com
 
 parts:
+  vulkan-tools-i386:
+    source: https://github.com/KhronosGroup/Vulkan-Tools.git
+    source-tag: "vulkan-sdk-1.4.363"
+    plugin: cmake
+    build-environment:
+      - CC: gcc -m32
+      - CXX: g++ -m32
+      - PKG_CONFIG_PATH: /usr/lib/i386-linux-gnu/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/lib/pkgconfig
+    build-packages:
+      - on amd64:
+        - gcc-multilib
+        - g++-multilib
+        - pkg-config
+        - libx11-dev:i386
+        - libxrandr-dev:i386
+        - libwayland-dev:i386
+        - libwayland-dev
+        - wayland-protocols
+    cmake-parameters:
+      - -DUPDATE_DEPS=ON
+    override-build: |
+      if [ "$CRAFT_ARCH_BUILD_FOR" != "amd64" ]; then
+        exit 0
+      fi
+      craftctl default
+
+  gl-tools-i386:
+    source: https://gitlab.freedesktop.org/mesa/demos.git
+    source-tag: "mesa-demos-9.0.0"
+    plugin: meson
+    build-environment:
+      - CFLAGS: -m32
+      - CXXFLAGS: -m32
+      - LDFLAGS: -m32
+      - PKG_CONFIG_PATH: /usr/lib/i386-linux-gnu/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/lib/pkgconfig
+    build-packages:
+      - meson
+      - ninja-build
+      - pkg-config
+      - on amd64:
+        - gcc-multilib
+        - g++-multilib
+        - libx11-dev:i386
+        - libxext-dev:i386
+        - libgl-dev:i386
+        - libglx-dev:i386
+        - libglu1-mesa-dev:i386
+    override-build: |
+      if [ "$CRAFT_ARCH_BUILD_FOR" != "amd64" ]; then
+        exit 0
+      fi
+      meson setup "$CRAFT_PART_BUILD" "$CRAFT_PART_SRC" \
+        --prefix=/usr/local \
+        -Dx11=enabled \
+        -Dglut=disabled \
+        -Dwayland=disabled \
+        -Degl=disabled \
+        -Dgles1=disabled \
+        -Dgles2=disabled \
+        -Dosmesa=disabled \
+        -Dvulkan=disabled \
+        -Dlibdrm=disabled
+      meson compile -C "$CRAFT_PART_BUILD" glxinfo glxgears
+      install -Dm755 "$CRAFT_PART_BUILD/src/xdemos/glxinfo" "$CRAFT_PART_INSTALL/usr/local/bin/glxinfo"
+      install -Dm755 "$CRAFT_PART_BUILD/src/xdemos/glxgears" "$CRAFT_PART_INSTALL/usr/local/bin/glxgears"
+    stage:
+      - usr/local/bin/glxinfo
+      - usr/local/bin/glxgears
+
   debs:
     plugin: nil
     build-packages:
