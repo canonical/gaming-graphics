@@ -30,6 +30,8 @@ lint:
         - usr/lib/i386-linux-gnu/**
         - lib32/**
         - usr/lib32/**
+        - lib/**
+        - usr/lib/**
 
 package-repositories:
   - type: apt
