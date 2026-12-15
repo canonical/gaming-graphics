@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "osvVulnerabilityAlerts": true,
+  "commitMessagePrefix": "chore(deps): ",
+  "prCreation": "not-pending",
+  "internalChecksAsSuccess": true,
+  "baseBranchPatterns": [
+    "kisak-fresh-core26",
+    "kisak-turtle-core26",
+    "oibaf-latest-core26"
+  ]
+}
