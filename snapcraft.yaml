@@ -3,6 +3,11 @@ adopt-info: debs
 summary: Shared Mesa stack for gaming
 description: |
  This snap includes newer versions of Mesa optimized for gaming.
+license: GPL-3.0-only
+contact: https://github.com/canonical/gaming-graphics/issues
+issues: https://github.com/canonical/gaming-graphics/issues
+source-code: https://github.com/canonical/gaming-graphics
+website: https://github.com/canonical/gaming-graphics
 confinement: strict
 grade: stable
 base: core26
@@ -24,6 +29,10 @@ lint:
         - usr/lib/i386-linux-gnu/**
         - lib32/**
         - usr/lib32/**
+        - lib/**
+        - usr/lib/**
+    - metadata:
+        - title
 
 package-repositories:
   - type: apt
