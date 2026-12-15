@@ -1,5 +1,4 @@
 name: gaming-graphics-core26
-title: Gaming Graphics Core26
 adopt-info: debs
 summary: Shared Mesa stack for gaming
 description: |
@@ -31,6 +30,8 @@ lint:
         - usr/lib32/**
         - lib/**
         - usr/lib/**
+    - metadata:
+        - title
 
 package-repositories:
   - type: apt
