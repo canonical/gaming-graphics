@@ -17,7 +17,7 @@ jobs:
     - uses: actions/checkout@v4
     - uses: snapcore/action-build@v1
       id: snapcraft
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
       with:
         name: 'snap-${{ github.base_ref || github.ref_name }}'
         path: ${{ steps.snapcraft.outputs.snap }}
